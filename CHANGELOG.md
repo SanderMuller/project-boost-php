@@ -20,13 +20,11 @@ Update your dependency — and, importantly, any reference in your `boost.php`:
 ```diff
 - "sandermuller/project-boost": "^0.10"
 + "sandermuller/project-boost-php": "^1.0"
-
 ```
 ```diff
   // boost.php
 - ->withAllowedVendors(['sandermuller/project-boost'])
 + ->withAllowedVendors(['sandermuller/project-boost-php'])
-
 ```
 boost-core matches on the literal package name, so a stale `boost.php` reference silently stops matching — none of this package's skills would sync, and a stale `withExcludedSkills(['sandermuller/project-boost:<name>'])` entry would let a skill you'd excluded reappear. See `UPGRADING.md`.
 
@@ -218,15 +216,6 @@ First tagged release. Aligns project-boost with the boost-core 0.3 family-wide v
 
 ```bash
 composer require --dev sandermuller/project-boost
-
-
-
-
-
-
-
-
-
 ```
 Then run `composer boost:install` to pick which agents (Claude, Cursor, Copilot, …) you want skills fanned out to.
 
